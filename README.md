@@ -1,17 +1,28 @@
-# flutter_crud
+# Kalkulator Multifungsi
 
-A new Flutter project.
+Aplikasi Android berbasis Flutter untuk tugas UAS Pemrograman Mobile.
 
-## Getting Started
+## Fitur
+- Kalkulator dasar (operasi, persen, desimal, penanganan error)
+- Konversi satuan (panjang, berat, suhu, waktu)
+- Kalkulator BMI
+- Kalkulator diskon
+- Riwayat perhitungan (tersimpan lokal)
+- Dark mode
 
-This project is a starting point for a Flutter application.
+## Teknologi
+- Flutter dan Dart
+- provider (state management)
+- shared_preferences (penyimpanan lokal)
+- math_expressions (evaluasi ekspresi)
 
-A few resources to get you started if this is your first Flutter project:
+## Cara menjalankan
+1. Pastikan Flutter sudah terpasang
+2. `git clone <alamat-repo>`
+3. `flutter pub get`
+4. `flutter run`
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Identitas
+- Nama: (Ade Henry Febrian)
+- NIM: (701240036)
+- Mata kuliah: Pemrograman Mobile
