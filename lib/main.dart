@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/history_provider.dart';
+import 'providers/record_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/home_screen.dart';
 
@@ -18,6 +19,7 @@ void main() async {
       providers: [
         ChangeNotifierProvider.value(value: themeProvider),
         ChangeNotifierProvider.value(value: historyProvider),
+        ChangeNotifierProvider(create: (_) => RecordProvider()..load()),
       ],
       child: const MyApp(),
     ),
