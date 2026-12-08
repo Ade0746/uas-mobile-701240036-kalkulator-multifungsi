@@ -3,6 +3,7 @@ import 'calculator_screen.dart';
 import 'bmi_screen.dart';
 import 'discount_screen.dart';
 import 'converter_screen.dart';
+import 'records_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -19,6 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   ConverterScreen(),
   BmiScreen(),
   DiscountScreen(),
+  RecordsScreen(),
   ];
 
   @override
@@ -47,6 +49,10 @@ class _HomeScreenState extends State<HomeScreen> {
   NavigationDestination(
     icon: Icon(Icons.local_offer),
     label: 'Diskon',
+  ),
+  NavigationDestination(
+    icon: Icon(Icons.bookmark),
+    label: 'Catatan',
   ),
 ],
       ),
