@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/theme_toggle_button.dart';
-
+import '../utils/save_helper.dart';
 class BmiScreen extends StatefulWidget {
   const BmiScreen({super.key});
 
@@ -16,6 +16,7 @@ class _BmiScreenState extends State<BmiScreen> {
   String category = '';
   Color categoryColor = Colors.grey;
   String? error;
+  String calcInput = ''; // input yang dipakai saat Hitung ditekan
 
   @override
   void dispose() {
@@ -62,11 +63,13 @@ class _BmiScreenState extends State<BmiScreen> {
       color = Colors.red;
     }
 
-    setState(() {
+        setState(() {
       error = null;
       bmi = value;
       category = cat;
       categoryColor = color;
+      calcInput =
+          'Berat ${weightController.text.trim()} kg, tinggi ${heightController.text.trim()} cm';
     });
   }
 
@@ -152,6 +155,18 @@ appBar: AppBar(
                           fontWeight: FontWeight.w600,
                           color: categoryColor,
                         ),
+                      ),
+                                            const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () => saveToRecords(
+                          context,
+                          type: 'BMI',
+                          title: 'Hitung BMI',
+                          detail: calcInput,
+                          result: '${bmi!.toStringAsFixed(1)} ($category)',
+                        ),
+                        icon: const Icon(Icons.bookmark_add_outlined),
+                        label: const Text('Simpan ke Catatan'),
                       ),
                     ],
                   ),

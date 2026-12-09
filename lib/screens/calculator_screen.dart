@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:math_expressions/math_expressions.dart';
 import '../widgets/calc_button.dart';
-import 'package:provider/provider.dart';
-import '../providers/history_provider.dart';
 import '../widgets/theme_toggle_button.dart';
-import 'history_screen.dart';
+import '../utils/save_helper.dart';
 
 class CalculatorScreen extends StatefulWidget {
   const CalculatorScreen({super.key});
@@ -16,6 +14,8 @@ class CalculatorScreen extends StatefulWidget {
 class _CalculatorScreenState extends State<CalculatorScreen> {
   String expression = '';
   String result = '0';
+  String? lastExpression; // ekspresi terakhir yang berhasil dihitung
+  String? lastResult;
 
   final List<String> buttons = [
     'C', '⌫', '%', '÷',
@@ -41,8 +41,10 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   void onButtonPressed(String label) {
     setState(() {
       if (label == 'C') {
-        expression = '';
-        result = '0';
+      expression = '';
+      result = '0';
+      lastExpression = null;
+      lastResult = null;
       } else if (label == '⌫') {
         if (expression.isNotEmpty) {
           expression = expression.substring(0, expression.length - 1);
@@ -122,13 +124,17 @@ final double value =
     RealEvaluator(ContextModel()).evaluate(parsed).toDouble();
             if (value.isNaN || value.isInfinite) {
         result = 'Error';
+        lastExpression = null;
+        lastResult = null;
       } else {
         result = formatResult(value);
-        // Simpan ke riwayat (hanya kalau berhasil dihitung)
-        context.read<HistoryProvider>().add(expression, result);
+        lastExpression = expression;
+        lastResult = result;
       }
     } catch (e) {
       result = 'Error';
+      lastExpression = null;
+      lastResult = null;
     }
   }
 
@@ -146,25 +152,22 @@ final double value =
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-            appBar: AppBar(
+              appBar: AppBar(
         title: const Text('Kalkulator'),
         actions: [
           IconButton(
-            tooltip: 'Riwayat',
-            icon: const Icon(Icons.history),
-            onPressed: () async {
-              final selected = await Navigator.push<String>(
-                context,
-                MaterialPageRoute(builder: (_) => const HistoryScreen()),
-              );
-              // Kalau user mengetuk salah satu riwayat, pakai hasilnya
-              if (selected != null) {
-                setState(() {
-                  expression = selected;
-                  result = selected;
-                });
-              }
-            },
+            tooltip: 'Simpan ke Catatan',
+            icon: const Icon(Icons.bookmark_add_outlined),
+            // Nonaktif kalau belum ada hasil perhitungan
+            onPressed: lastResult == null
+                ? null
+                : () => saveToRecords(
+                      context,
+                      type: 'Kalkulator',
+                      title: 'Hitung: $lastExpression',
+                      detail: lastExpression!,
+                      result: lastResult!,
+                    ),
           ),
           const ThemeToggleButton(),
         ],

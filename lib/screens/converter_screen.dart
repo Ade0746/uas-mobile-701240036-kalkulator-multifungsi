@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/theme_toggle_button.dart';
+import '../utils/save_helper.dart';
 
 class ConverterScreen extends StatefulWidget {
   const ConverterScreen({super.key});
@@ -238,6 +239,19 @@ class _ConverterScreenState extends State<ConverterScreen> {
                         ),
                       ),
                       Text(toUnit, style: const TextStyle(fontSize: 20)),
+                                            const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () => saveToRecords(
+                          context,
+                          type: 'Konversi',
+                          title: 'Konversi $category',
+                          detail:
+                              '${inputController.text.trim()} $fromUnit ke $toUnit',
+                          result: '$resultText $toUnit',
+                        ),
+                        icon: const Icon(Icons.bookmark_add_outlined),
+                        label: const Text('Simpan ke Catatan'),
+                      ),
                     ],
                   ),
                 ),

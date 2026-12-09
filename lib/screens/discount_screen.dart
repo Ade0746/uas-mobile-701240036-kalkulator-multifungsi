@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../utils/formatter.dart';
 import '../widgets/theme_toggle_button.dart';
+import '../utils/save_helper.dart';
 
 class DiscountScreen extends StatefulWidget {
   const DiscountScreen({super.key});
@@ -16,6 +17,7 @@ class _DiscountScreenState extends State<DiscountScreen> {
   double? finalPrice;
   double? saved;
   String? error;
+  String calcInput = '';
 
   @override
   void dispose() {
@@ -50,10 +52,12 @@ class _DiscountScreenState extends State<DiscountScreen> {
     }
 
     final discountAmount = price * percent / 100;
-    setState(() {
+        setState(() {
       error = null;
       saved = discountAmount;
       finalPrice = price - discountAmount;
+      calcInput =
+          'Harga ${formatRupiah(price)}, diskon ${discountController.text.trim()}%';
     });
   }
 
@@ -141,6 +145,19 @@ class _DiscountScreenState extends State<DiscountScreen> {
                           color: Colors.green,
                           fontWeight: FontWeight.w600,
                         ),
+                      ),
+                                            const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () => saveToRecords(
+                          context,
+                          type: 'Diskon',
+                          title: 'Hitung diskon',
+                          detail: calcInput,
+                          result:
+                              '${formatRupiah(finalPrice!)} (hemat ${formatRupiah(saved!)})',
+                        ),
+                        icon: const Icon(Icons.bookmark_add_outlined),
+                        label: const Text('Simpan ke Catatan'),
                       ),
                     ],
                   ),
