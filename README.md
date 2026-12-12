@@ -12,7 +12,7 @@ pengguna menyimpan hasilnya sebagai catatan yang bisa dicari, diubah, dan dihapu
 
 - Nama: Ade Henry Febrian
 - NIM: 701240036
-- Kelas: SI 5C
+- Kelas: 5B
 - Mata kuliah: Pemrograman Mobile
 - Dosen pengampu: Ahmad Nasukha, S.Hum., M.S.I
 
